@@ -1,0 +1,49 @@
+# ==============================
+# Qt Creator
+# ==============================
+.qtcreator/
+.qtc_clangd/
+CMakeLists.txt.user*
+*.pro.user*
+*.qbs.user*
+
+# ==============================
+# CMake build
+# ==============================
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CMakeUserPresets.json
+qtcsettings.cmake
+
+# ==============================
+# Compiled binaries
+# ==============================
+*.exe
+*.dll
+*.lib
+*.obj
+*.o
+*.a
+*.so
+*.dylib
+*.pdb
+*.ilk
+
+# ==============================
+# Editor cache
+# ==============================
+.cache/
+*.swp
+*.bak
+
+# ==============================
+# Operating system
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
