@@ -1,0 +1,29 @@
+QMainWindow, QWidget#gameContent, QStatusBar {
+    background: #eff5ef;
+    color: #143631;
+}
+QWidget { font-size: 14px; }
+QLabel#gameTitle { color: #143631; font-size: 39px; font-weight: 800; }
+QLabel#rule { color: #3c5752; }
+QFrame#statCard { background: #dfebe3; border-radius: 10px; }
+QLabel#statCaption { color: #3c5752; font-size: 12px; }
+QLabel#statValue { color: #143631; font-size: 23px; font-weight: 700; }
+QPushButton, QComboBox {
+    background: #f9fcf8;
+    color: #143631;
+    border: 1px solid #a8bdb5;
+    border-radius: 8px;
+    padding: 7px 13px;
+    min-height: 23px;
+}
+QPushButton:hover, QComboBox:hover { background: #e1eee6; }
+QPushButton:focus, QComboBox:focus { border-color: #176753; }
+QPushButton#primary { background: #176753; color: #f8fff9; border-color: #176753; }
+QPushButton#primary:hover { background: #105440; }
+QPushButton#primary:focus { border: 2px solid #082f24; padding: 6px 12px; }
+QComboBox { min-width: 113px; padding-right: 26px; }
+QComboBox::drop-down { subcontrol-origin: padding; subcontrol-position: top right; width: 24px; border: none; background: transparent; }
+QComboBox::down-arrow { image: url(:/chevron.xpm); width: 12px; height: 7px; }
+QComboBox QAbstractItemView { color: #143631; background: #f9fcf8; selection-background-color: #176753; selection-color: #f8fff9; }
+QStatusBar { color: #3c5752; }
+QStatusBar::item { border: 0; }
