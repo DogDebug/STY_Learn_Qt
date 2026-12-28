@@ -1,0 +1,8 @@
+{
+    "cmake.sourceDirectory": "${workspaceFolder}/.vscode",
+    "cmake.cmakePath": "D:/Qt/Tools/CMake_64/bin/cmake.exe",
+    "cmake.useCMakePresets": "always",
+    "cmake.configureOnOpen": true,
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/vscode/compile_commands.json",
+    "C_Cpp.default.compilerPath": "D:/Qt/Tools/mingw1510_64/bin/g++.exe"
+}
