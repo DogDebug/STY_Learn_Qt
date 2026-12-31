@@ -1,8 +1,8 @@
 # STY_Learn_Qt
 
-Qt 6 软件开发实习记录。四个桌面项目使用 C++17、Qt Widgets 和 CMake，可独立构建。
+Qt 6 软件开发实习记录。三个阶段的六个桌面项目使用 C++17、Qt Widgets 和 CMake，可独立构建。
 
-[阶段一](#阶段一) · [阶段二](#阶段二) · [学习记录索引](#学习记录索引) · [本地构建与运行](#本地构建与运行)
+[阶段一](#阶段一) · [阶段二](#阶段二) · [阶段三](#阶段三) · [学习记录索引](#学习记录索引) · [本地构建与运行](#本地构建与运行)
 
 ## 阶段一
 
@@ -31,6 +31,22 @@ Qt 6 软件开发实习记录。四个桌面项目使用 C++17、Qt Widgets 和 
 
 **素材与数据**　示例和随机表情来自 [Twemoji v14.0.2](projects/StickerShelf/samples/README.md)，由 Twitter, Inc. 及其他贡献者按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。城市搜索和天气预报由 [Open-Meteo](https://open-meteo.com/) 提供。
 
+## 阶段三
+
+**多线程 + CMake 工程化** · [2026-12-31 提交 · 图片批处理和文件搜索器](https://github.com/DogDebug/STY_Learn_Qt/commit/edf9a9ce965008c3db43c4630b1333f1fdce46ef)
+
+| [主推 1 · 图片批处理 PhotoBatch](projects/PhotoBatch/) | [主推 2 · 文件搜索器 FileScout](projects/FileScout/) |
+| --- | --- |
+| ![九宫格展示九张完成缩放和水印处理的图片](projects/PhotoBatch/preview.png) | ![并行搜索项目目录中的 C++ 源文件和头文件](projects/FileScout/preview.png) |
+| 拖入图片或文件夹，设置最长边、JPEG 质量和文字水印。九宫格逐张更新预览，日志记录成功、跳过和失败的文件。可随时取消并打开输出目录。 | 按文件名、扩展名和大小递归搜索，实时查看命中数、扫描量、平均速度和用时。可暂停、继续或取消，点击表头排序，双击结果打开所在目录。 |
+| **练习** · [Worker 与原子计数](projects/PhotoBatch/core/batchworker.cpp)、[线程池并行生成缩略图](projects/PhotoBatch/ui/previewgrid.cpp)、`QFutureWatcher` | **练习** · [分目录扫描与暂停唤醒](projects/FileScout/core/searchworker.cpp)、[批量插入表格](projects/FileScout/ui/resultmodel.cpp)、`QtConcurrent::run` |
+
+**试用图片工具**　支持 JPG、JPEG、PNG 和 BMP，统一导出为 `原名_processed.jpg`。默认写入首个导入目录或首张图片旁的 `PhotoBatch_Output` 子目录。原图保持不变，目标重名时跳过。调整参数后可换一个输出目录再试。
+
+**比较搜索模式**　选择包含多个子目录的文件夹，扩展名填写 `cpp, h`。先关闭「并行扫描」搜索，再勾选后搜一次，对比结果数和用时。并行模式按一级子目录分工，最多同时扫描 6 个子目录。目录结构、磁盘和系统缓存都会影响速度。
+
+**工程结构**　沿用 [LayeredTaskLab](TestFilesQt/10-LayeredTaskLab/) 的 `core/` 和 `ui/` 分层。两个静态库仅链接 Qt Core，负责文件遍历、任务状态和跨线程通知。图片工具由 [Qt Gui 编码函数](projects/PhotoBatch/ui/imagecodec.cpp) 提供缩放、水印和压缩能力，后台 Worker 调用该函数，主线程负责更新控件。
+
 ## 学习记录索引
 
 | 日期 | 学习笔记 | 本次记录 |
@@ -39,19 +55,22 @@ Qt 6 软件开发实习记录。四个桌面项目使用 C++17、Qt Widgets 和 
 | 2026-12-27 | — | 阶段一 · 完成 2048 和连连看。 |
 | 2026-12-28 | — | 阶段二 · 完成城市天气看板。 |
 | 2026-12-30 | — | 阶段二 · 完成表情包收藏馆，练习模型筛选、星级回写和文件读写。 |
+| 2026-12-31 | — | 阶段三 · 完成图片批处理和文件搜索器，练习线程调度、协作式取消、批量通知和 CMake 多目标构建。 |
 
 [全部 Markdown 笔记](notes/) · [实习教程](Tutorials/) · [配套实验](TestFilesQt/) · [项目选题](Project%20Theme/) · [实践源码](projects/)
 
 ## 本地构建与运行
 
-使用 Qt 6.5+、C++17 和 CMake 3.19+。四个项目都需要 Qt Widgets，阶段二还需要 Qt Network，表情包收藏馆另用 Qt Concurrent。
+使用 Qt 6.5+、C++17 和 CMake 3.19+。六个项目都需要 Qt Widgets，阶段二还需要 Qt Network。表情包收藏馆和阶段三的两个项目另用 Qt Concurrent。
 
-在 Qt Creator 中打开 [projects/CMakeLists.txt](projects/CMakeLists.txt)，选择 Qt 6 Desktop Kit，再选择 `MergeGrid`、`LinkPairs`、`StickerShelf` 或 `WeatherBoard` 运行。单独构建时，打开对应项目目录里的 `CMakeLists.txt` 即可。
+在 Qt Creator 中打开 [projects/CMakeLists.txt](projects/CMakeLists.txt)，选择 Qt 6 Desktop Kit，再选择 `MergeGrid`、`LinkPairs`、`StickerShelf`、`WeatherBoard`、`PhotoBatch` 或 `FileScout` 运行。单独构建时，打开对应项目目录里的 `CMakeLists.txt` 即可。
 
-在已配置 Qt 和 Ninja 的终端中，从仓库根目录构建全部项目。以下最后一行在 Windows 上启动表情包收藏馆。
+在已配置 Qt 和 Ninja 的终端中，从仓库根目录构建全部项目，运行阶段三的两个核心自测。最后两行可分别在 Windows 上启动两个工具。
 
 ```powershell
-cmake -S projects -B build -G Ninja
+cmake -S projects -B build -G Ninja -DBUILD_TESTING=ON
 cmake --build build
-.\build\StickerShelf\StickerShelf.exe
+ctest --test-dir build --output-on-failure
+.\build\PhotoBatch\PhotoBatch.exe
+.\build\FileScout\FileScout.exe
 ```
