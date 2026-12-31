@@ -1,0 +1,28 @@
+QWidget { font-size: 14px; color: #182b44; }
+QWidget#root { background: #f2f5fa; }
+QLabel#title { font-weight: 700; font-size: 26px; }
+QLabel#brand { font-size: 12px; color: #3160cb; font-weight: 700; }
+QLabel#muted { font-size: 13px; color: #586e8a; }
+QLabel#state { background: #e0ebff; color: #2057b6; border-radius: 12px; padding: 6px 14px; font-weight: 600; }
+QWidget#controls, QWidget#stats, QTableView {
+    border: 1px solid #dce3ee; border-radius: 12px; background: white;
+}
+QLabel#metric, QLabel#hits { font-weight: 600; font-size: 21px; }
+QLabel#hits { color: #255ed7; }
+QLineEdit, QDoubleSpinBox, QPushButton {
+    background: white; border: 1px solid #cdd7e5; border-radius: 7px;
+    padding: 6px 10px; min-height: 21px; selection-background-color: #255ed7;
+}
+QLineEdit:focus, QDoubleSpinBox:focus, QPushButton:focus { border-color: #255ed7; }
+QPushButton:hover { background: #ebf2ff; }
+QPushButton:pressed { background: #d4e1fb; }
+QPushButton#primary { background: #265fd7; border-color: #265fd7; color: white; font-weight: 600; padding: 6px 20px; }
+QPushButton#primary:hover { background: #1849ab; }
+QPushButton:disabled, QPushButton#primary:disabled, QLineEdit:disabled, QDoubleSpinBox:disabled {
+    color: #8896ad; background: #f4f7fc; border-color: #e0e6f1;
+}
+QTableView { padding: 4px; selection-color: #173c80; selection-background-color: #d8e8ff; alternate-background-color: #f7f9fd; }
+QTableView::item { padding: 0 7px; border: none; }
+QTableView::item:hover { background: #e7efff; }
+QHeaderView::section { background: #fff; border: none; border-bottom: 1px solid #dce3ee; color: #556781; font-weight: 600; padding: 9px; }
+QCheckBox { spacing: 7px; }

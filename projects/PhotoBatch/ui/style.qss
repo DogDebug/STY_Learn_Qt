@@ -1,0 +1,27 @@
+QWidget { color: #302e2a; font-size: 14px; }
+MainWindow, QWidget#root { background: #f6f5f1; }
+QWidget#panel, QTabWidget::pane { border-radius: 14px; background: white; border: 1px solid #e5e3dc; }
+QLabel#title { font-weight: 700; font-size: 26px; }
+QLabel#brand { color: #bc4b20; font-size: 12px; font-weight: 700; }
+QLabel#section { font-size: 17px; font-weight: 600; }
+QLabel#muted { font-size: 12px; color: #746e65; }
+QLineEdit, QSpinBox, QPushButton {
+    background: white; border: 1px solid #dcd9d2; border-radius: 8px;
+    padding: 6px 10px; min-height: 21px; selection-background-color: #c54520;
+}
+QLineEdit:focus, QSpinBox:focus, QPushButton:focus { border-color: #c54520; }
+QPushButton:hover { background: #fff2e9; }
+QPushButton:pressed { background: #ffdfc6; }
+QPushButton#primary { background: #c6481d; color: white; border-color: #c6481d; font-weight: 600; }
+QPushButton#primary:hover { background: #ae3814; }
+QPushButton:disabled, QPushButton#primary:disabled { color: #9e978f; background: #f4f3f0; border-color: #ebe9e3; }
+QPushButton#page { padding: 1px 9px; font-size: 18px; }
+QLabel#status { font-size: 15px; font-weight: 600; }
+QProgressBar { background: #efece6; border: none; border-radius: 4px; max-height: 8px; min-height: 8px; }
+QProgressBar::chunk { border-radius: 4px; background: #dc5d2e; }
+QTabWidget, QTabBar, QWidget#pager { background: #f6f5f1; }
+QTabWidget::pane { padding: 8px; }
+QTabBar::tab { background: #f6f5f1; padding: 7px 13px; color: #756e64; border-bottom: 2px solid transparent; }
+QTabBar::tab:selected { color: #b03a16; border-bottom: 2px solid #c6481d; font-weight: 600; }
+QListView, QPlainTextEdit { border: none; background: white; }
+QPlainTextEdit { padding: 8px; }
